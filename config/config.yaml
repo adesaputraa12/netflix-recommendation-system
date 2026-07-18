@@ -1,0 +1,12 @@
+data_ingestion:
+  raw_data_path: data/raw/netflix_titles.csv
+
+data_cleaning:
+  processed_data_dir: data/processed
+  cleaned_data_path: data/processed/netflix_cleaned.csv
+
+recommender:
+  model_dir: models
+  vectorizer_path: models/tfidf_vectorizer.pkl
+  similarity_matrix_path: models/similarity_matrix.pkl
+  cleaned_data_reference_path: models/reference_data.pkl

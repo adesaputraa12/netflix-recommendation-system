@@ -1,0 +1,7 @@
+tfidf:
+  stop_words: english
+  max_features: 15000
+
+recommender:
+  default_top_n: 10
+  cast_limit: 3
