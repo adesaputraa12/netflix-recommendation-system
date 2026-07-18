@@ -216,3 +216,17 @@ __marimo__/
 
 # Streamlit
 .streamlit/secrets.toml
+
+# ==========================================================
+# --- Project-specific: netflix-content-recommender ---
+# ==========================================================
+
+# Dataset mentah & hasil cleaning 
+data/raw/*
+data/processed/*
+!data/raw/.gitkeep
+!data/processed/.gitkeep
+
+# Model artifacts (vectorizer, similarity matrix, reference data)
+models/*.pkl
+!models/.gitkeep
