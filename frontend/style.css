@@ -1,0 +1,186 @@
+/* ==========================================================
+   style.css — Netflix Content Recommender
+   Tema minimalis gelap ala Netflix, ringan, responsive.
+   ========================================================== */
+
+:root {
+  --color-bg: #141414;
+  --color-surface: #1f1f1f;
+  --color-surface-hover: #292929;
+  --color-primary: #E50914;
+  --color-primary-hover: #f6121d;
+  --color-text: #ffffff;
+  --color-text-muted: #b3b3b3;
+  --color-border: #333333;
+  --radius: 8px;
+}
+
+* {
+  box-sizing: border-box;
+  margin: 0;
+  padding: 0;
+}
+
+body {
+  font-family: 'Segoe UI', Roboto, Arial, sans-serif;
+  background-color: var(--color-bg);
+  color: var(--color-text);
+  min-height: 100vh;
+}
+
+/* --- Navbar --- */
+.navbar {
+  padding: 2rem 1.5rem 1rem;
+  text-align: center;
+}
+
+.navbar h1 {
+  font-size: 1.8rem;
+  font-weight: 700;
+}
+
+.subtitle {
+  color: var(--color-text-muted);
+  font-size: 0.9rem;
+  margin-top: 0.25rem;
+}
+
+/* --- Container --- */
+.container {
+  max-width: 1000px;
+  margin: 0 auto;
+  padding: 1rem 1.5rem 3rem;
+}
+
+/* --- Search --- */
+.search-section {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.6rem;
+  margin: 1.5rem 0 1rem;
+}
+
+#titleInput {
+  flex: 1;
+  min-width: 200px;
+  padding: 0.8rem 1rem;
+  border-radius: var(--radius);
+  border: 1px solid var(--color-border);
+  background-color: var(--color-surface);
+  color: var(--color-text);
+  font-size: 1rem;
+}
+
+#titleInput:focus {
+  outline: none;
+  border-color: var(--color-primary);
+}
+
+#searchBtn {
+  padding: 0.8rem 1.6rem;
+  background-color: var(--color-primary);
+  color: white;
+  border: none;
+  border-radius: var(--radius);
+  font-size: 1rem;
+  font-weight: 600;
+  cursor: pointer;
+  transition: background-color 0.15s ease;
+}
+
+#searchBtn:hover {
+  background-color: var(--color-primary-hover);
+}
+
+#searchBtn:disabled {
+  background-color: var(--color-border);
+  cursor: not-allowed;
+}
+
+/* --- Status message (loading / error / info) --- */
+.status-message {
+  min-height: 1.4rem;
+  margin-bottom: 1rem;
+  font-size: 0.95rem;
+}
+
+.status-message.error {
+  color: #ff6b6b;
+}
+
+.status-message.loading {
+  color: var(--color-text-muted);
+}
+
+/* --- Results grid --- */
+.results-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(240px, 1fr));
+  gap: 1rem;
+}
+
+.recommendation-card {
+  background-color: var(--color-surface);
+  border: 1px solid var(--color-border);
+  border-radius: var(--radius);
+  padding: 1rem;
+  transition: background-color 0.15s ease, transform 0.15s ease;
+}
+
+.recommendation-card:hover {
+  background-color: var(--color-surface-hover);
+  transform: translateY(-2px);
+}
+
+.recommendation-card h3 {
+  font-size: 1.05rem;
+  margin-bottom: 0.4rem;
+  line-height: 1.3;
+}
+
+.card-type {
+  display: inline-block;
+  font-size: 0.7rem;
+  font-weight: 600;
+  text-transform: uppercase;
+  letter-spacing: 0.03em;
+  padding: 0.15rem 0.5rem;
+  border-radius: 4px;
+  background-color: var(--color-primary);
+  margin-bottom: 0.5rem;
+}
+
+.card-genres {
+  color: var(--color-text-muted);
+  font-size: 0.85rem;
+  margin-bottom: 0.6rem;
+  line-height: 1.4;
+}
+
+.card-score {
+  font-size: 0.8rem;
+  color: var(--color-text-muted);
+}
+
+.card-score strong {
+  color: var(--color-text);
+}
+
+/* --- Footer --- */
+.footer {
+  text-align: center;
+  padding: 1.5rem;
+  color: var(--color-text-muted);
+  font-size: 0.8rem;
+  border-top: 1px solid var(--color-border);
+}
+
+/* --- Responsive --- */
+@media (max-width: 480px) {
+  .search-section {
+    flex-direction: column;
+  }
+  #searchBtn {
+    width: 100%;
+  }
+}
